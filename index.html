@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFAI27 key topics</title>
+<meta name="claude:search" content="An independent, unofficial guide to the eleven key topics of EFAI27, Engineering the Future with AI, a conference at the engineering school of Université Saint-Joseph de Beyrouth on 17 and 18 June 2027. Visitors click a topic map to see talks worth watching, questions for each session, reading to go further and the related international conferences. Deep university blue with a red accent, like a conference programme site.">
+<meta name="description" content="EFAI27 – Engineering the Future with AI. The eleven key topics, talks to watch and where to read more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--usj:#12397a;--usj2:#0b2756;--sky:light-dark(#e3ecf8,#16294a);--bg:light-dark(#ffffff,#0a1630);--card:light-dark(#f4f7fc,#112345);
+--ink:light-dark(#0f1b2e,#e8eef8);--soft:light-dark(#4a5870,#a9b7cf);--line:light-dark(#d5dfee,#24395f);--red:#e0402f;--link:light-dark(#1546a0,#8db8ff);
+--g1:#2f6fd6;--g2:#0f9b8e;--g3:#d9822b;--g4:#b4407a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:var(--usj2);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font:800 20px "Libre Franklin",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.brand span{color:#9fc0ff;font-weight:500}
+nav.links{display:flex;gap:18px;overflow-x:auto;margin-left:auto}
+nav.links a{color:#dbe6fb;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;padding:8px 0}
+nav.links a:hover{color:#fff;text-decoration:underline}
+@media(max-width:700px){nav.links{display:none}}
+
+/* hero */
+.hero{background:var(--usj);color:#fff;padding:34px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-weight:700;color:#bcd3ff;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.hero p.lead{font-size:19px;color:#e6eefc;max-width:34em;margin:16px 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;color:#fff}
+.facts div{border-left:3px solid var(--red);padding-left:10px;line-height:1.3}
+.facts small{display:block;font-weight:400;color:#bcd3ff;font-size:14px}
+.mapbox{background:var(--usj2);border-radius:18px;padding:10px;position:relative}
+#map{width:100%;display:block;aspect-ratio:1/0.78}
+#map text{font-family:"Source Sans 3",sans-serif}
+#map .node{cursor:pointer}
+#map .node:focus{outline:none}
+#map .node:focus-visible circle.ring{stroke:#fff;stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#cfdcf5;padding:4px 8px 6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.hint{font-size:14px;color:#bcd3ff;margin:6px 8px 0}
+
+/* chips */
+.bar{background:var(--sky);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;padding-top:12px;padding-bottom:12px;overflow-x:auto}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--usj);border-color:var(--usj);color:#fff}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chip b{font-family:"Libre Franklin";margin-right:6px}
+
+/* topic panel */
+section{padding:44px 0}
+.topic-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.num{font:800 64px/1 "Libre Franklin",sans-serif;color:var(--red)}
+.pill{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;color:#fff;margin:0 6px 8px 0}
+.topic-title{font-size:clamp(28px,3.6vw,42px);margin:4px 0 10px}
+.blurb{font-size:19px;color:var(--soft);max-width:46em;margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:28px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:14px;padding:20px 22px}
+.box h3{font-size:20px;margin-bottom:12px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{padding:10px 0;border-top:1px solid var(--line)}
+.box li:first-child{border-top:0;padding-top:0}
+.box li a{font-weight:700}
+.box li small{display:block;color:var(--soft);font-size:15px}
+.qs li{padding-left:0}
+.lens{background:var(--usj);color:#fff}
+.lens h3{color:#fff}
+.lens p{margin:0 0 10px;color:#e6eefc}
+.lens a{color:#cfe0ff}
+.lens .ref{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);font-size:15px}
+.lens .ref b{display:block;color:#fff;margin-bottom:4px}
+.lens .ref p{font-size:15px;color:#cddcf5}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+.person{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.person .who{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 17px "Libre Franklin",sans-serif;background:var(--usj)}
+.person h4{font-size:18px}
+.nosp [data-sp]{display:none!important}
+:root:not(.nosp) [data-nosp]{display:none!important}
+.hidden-note{flex-basis:100%;font-size:13px;opacity:.6}
+.e25{align-self:flex-start;font-size:13px;font-weight:700;color:#fff;background:var(--usj);border-radius:999px;padding:2px 10px}
+.person .role{font-size:14px;color:var(--soft);line-height:1.35}
+.person p{margin:0;font-size:16px}
+.person .ln{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;font-weight:600;margin-top:auto}
+.conf{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.conf a{font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;background:var(--bg)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{border:0;background:var(--usj);color:#fff;font:700 16px "Source Sans 3",sans-serif;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer}
+.btn.alt{background:var(--sky);color:var(--ink)}
+.prio{font-weight:700;color:var(--red)}
+
+/* backbone */
+.band{background:var(--sky)}
+.band h2,.sec h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.sub{color:var(--soft);max-width:46em;margin:0 0 22px}
+.spine{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.spine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.spine{grid-template-columns:minmax(0,1fr)}}
+.spine button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;color:var(--ink);font:inherit;min-height:44px}
+.spine button b{display:block;font:800 30px "Libre Franklin";color:var(--red)}
+.spine button span{font-weight:700;display:block;line-height:1.25}
+.spine button small{display:block;color:var(--soft);margin-top:6px;font-size:15px;line-height:1.35}
+
+/* matrix */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:"Libre Franklin";font-size:14px;vertical-align:bottom}
+td.on{color:var(--red);font-weight:800}
+td a{font-weight:700}
+
+/* directory */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.tools input,.tools select{font:16px "Source Sans 3",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.tools input{flex:1 1 260px}
+.count{color:var(--soft);font-size:15px;margin:6px 0 0}
+
+/* lens section */
+.deep{background:var(--usj2);color:#fff}
+.deep .sub{color:#cbd9f3}
+.deep h2{color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.deep .box{background:#14336b;color:#fff}
+.deep .box p{color:#dce6f8;margin:0 0 10px}
+.deep a{color:#a9c8ff}
+blockquote{margin:0 0 22px;padding:14px 18px;border-left:4px solid var(--red);font-size:20px;font-family:"Libre Franklin";font-weight:500;color:#fff;max-width:44em}
+blockquote small{display:block;font:15px "Source Sans 3";color:#bcd3ff;margin-top:6px}
+
+footer{background:#081733;color:#bcd0ef;padding:30px 0;font-size:15px}
+footer a{color:#e3ecff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">EFAI27 <span>key topics</span></a>
+  <nav class="links">
+    <a href="#explore">Topics</a>
+    <a href="#backbone">Keynote priorities</a>
+    <a href="#landscape">Where the themes come from</a>
+    <a href="#speakers" data-sp>Speakers</a>
+    <a href="#lens">The human lens</a>
+  </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="kicker">An independent guide to the EFAI27 themes · ESIB, Université Saint-Joseph de Beyrouth</p>
+    <h1>Engineering the Future with AI</h1>
+    <p class="lead">Innovating without borders, transforming our world. Eleven themes for the second edition of EFAI. Pick one on the map to see who is already talking about it,<span data-sp> who could be worth inviting,</span> and what to read before June.</p>
+    <div class="facts">
+      <div>17–18 June 2027<small>Second edition</small></div>
+      <div>11 key topics<small>10 international, 1 on ESIB</small></div>
+      <div>5 keynote priorities<small>The scientific backbone</small></div>
+    </div>
+  </div>
+  <div class="mapbox">
+    <svg id="map" role="img" aria-label="Map of the eleven EFAI27 topics grouped into four dimensions. Select a topic to open it."></svg>
+    <div class="legend" id="legend"></div>
+    <p class="hint">Click or tab to a circle. A red ring marks a keynote priority.</p>
+  </div>
+</div></div>
+
+<div class="bar" id="explore"><div class="wrap" id="chips" role="toolbar" aria-label="Topics"></div></div>
+
+<section id="panel" aria-live="polite"><div class="wrap" id="topic"></div></section>
+
+<section class="band" id="backbone"><div class="wrap">
+  <h2>Five topics carry the keynotes</h2>
+  <p class="sub">The draft list of key topics marks these five as priorities for keynotes, the scientific backbone of the event. Applications, trust and the human questions build around them, and some topics may share a session or a panel.</p>
+  <div class="spine" id="spine"></div>
+</div></section>
+
+<section class="sec" id="landscape"><div class="wrap">
+  <h2>Where the themes come from</h2>
+  <p class="sub">The topics were drawn from the actual programmes, sessions and workshops of eight international AI events, not just their slogans. A red dot shows which event's programme feeds which topic. Each event name links to its site, so you can browse their recorded sessions.</p>
+  <div class="scroll"><table id="matrix"></table></div>
+</div></section>
+
+<section class="band" id="speakers" data-sp><div class="wrap">
+  <h2>Possible speakers</h2>
+  <p class="sub">A long list of people whose work fits the themes, put together as a starting point, including the speakers of EFAI25. Nobody here has been contacted or confirmed. Roles for EFAI25 speakers are as listed in June 2025.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search by name, field or institution" aria-label="Search speakers">
+    <select id="tf" aria-label="Filter by topic"></select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="people" id="dir"></div>
+</div></section>
+
+<section class="deep" id="lens"><div class="wrap">
+  <h2>The human lens across every session</h2>
+  <p class="sub">In May 2026 Pope Leo XIV published <a href="https://www.humandevelopment.va/en/magnifica-humanitas.html">Magnifica Humanitas</a>, an encyclical on protecting the human person in the age of AI. For a Jesuit university it gives a useful question to put to every topic: does this technology serve people or concentrate power over them? Each topic page carries one such question.</p>
+  <blockquote>“More powerful does not necessarily mean better.”<small>Magnifica Humanitas, chapter 3</small></blockquote>
+  <div class="three">
+    <div class="box"><h3>Truth</h3><p>Manipulated images and polarising feeds blur what is true. The text treats truth as a common good that rests on social trust and on education, not on technical fixes alone.</p></div>
+    <div class="box"><h3>Work</h3><p>Automation can help or exclude. The encyclical warns against making workers keep pace with machines instead of designing machines to assist workers.</p></div>
+    <div class="box"><h3>Freedom</h3><p>Mass data collection and digital dependence can quietly steer choices. Freedom in the digital age is described as a public issue that needs fair rules, not only a private one.</p></div>
+  </div>
+  <div class="three" style="margin-top:18px">
+    <div class="box"><h3>Read the encyclical</h3><p><a href="https://press.vatican.va/content/dam/leo-xiv/pdf/encyclicals/Encyclical%20Letter%20of%20His%20Holiness%20Leo%20XIV%20Magnifica%20Humanitas%20(15%20May%202026).pdf">English PDF</a> · <a href="https://press.vatican.va/content/dam/leo-xiv/pdf/encyclicals/Lettre%20encyclique%20du%20Saint-P%C3%A8re%20L%C3%A9on%20XIV%20Magnifica%20Humanitas%20(15%20mai%202026).pdf">French PDF</a></p><p><a href="https://www.vaticannews.va/en/pope/news/2026-05/pope-leo-xiv-encyclical-magnifica-humanitas-ai.print.html">Vatican News overview</a></p></div>
+    <div class="box"><h3>Earlier Church texts on AI</h3><p><a href="https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html">Antiqua et nova</a> (2025), a note on how AI and human intelligence differ.</p><p><a href="https://www.romecall.org/">The Rome Call for AI Ethics</a>, signed by universities and companies since 2020.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>EFAI27, Engineering the Future with AI. ESIB, Faculty of Engineering, Université Saint-Joseph de Beyrouth.</div>
+  <div><a href="https://efai25.usj.edu.lb/">EFAI25, the first edition</a> · <a href="https://usj.edu.lb/en/esib/historique">ESIB</a> · <a href="https://www.usj.edu.lb/">USJ</a></div>
+  <div>An independent guide, not the official conference website. Last updated December 2026.</div>
+  <div class="hidden-note" data-nosp>Speakers are currently hidden by the admin.</div>
+</div></footer>
+
+<script>
+{
+const G={
+ f:{n:"New frontiers of intelligence",c:"var(--g1)",h:"#2f6fd6"},
+ s:{n:"Science and technology",c:"var(--g2)",h:"#0f9b8e"},
+ i:{n:"Industry and society",c:"var(--g3)",h:"#d9822b"},
+ h:{n:"Human potential",c:"var(--g4)",h:"#b4407a"}};
+
+let P={}; // speaker data is not stored in this repo; loaded from speakers.json when showSpeakers is true
+
+const C={
+wsa:["World Summit AI","Amsterdam","https://worldsummit.ai/"],
+gitex:["GITEX Global","Dubai","https://www.gitex.com/"],
+waic:["WAIC 2026","Shanghai","https://english.shanghai.gov.cn/en-WAICHighlights/index.html"],
+impact:["AI Impact Summit","New Delhi","https://impact.indiaai.gov.in/"],
+gtc:["NVIDIA GTC","San José","https://www.nvidia.com/en-us/gtc/"],
+neurips:["NeurIPS 2026","Paris, Sydney, Atlanta","https://neurips.cc/"],
+aig:["AI for Good","Geneva","https://aiforgood.itu.int/"],
+viva:["VivaTech","Paris","https://vivatechnology.com/"]};
+
+const T=[
+{id:"frontier",g:"f",p:1,s:"Foundation models and world models",t:"The Next Frontier of AI: Foundation Models, Reasoning and World Models",d:"Advances in generative and multimodal AI, reasoning, continual learning, and models that represent and predict how complex environments behave.",
+q:["Will scaling language models keep paying off, or do we need models that learn how the world works?","What counts as reasoning, and how do we test it honestly?","How can a model keep learning after deployment without forgetting?"],
+lens:"Fluent language is not the same as understanding. A session on world models should ask what we lose when we call a good prediction 'understanding'.",lref:"Chapter 3 recalls that AI systems do not live, have no body, and know neither joy nor pain, however human they sound.",
+talks:[["With spatial intelligence, AI will understand the real world","Fei-Fei Li, TED 2024","https://www.youtube.com/watch?v=y8NtMZ7VGmU"],["Genie 3: a new frontier for world models","Google DeepMind, 2025","https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/"],["V-JEPA 2 world model and physical reasoning benchmarks","Meta AI, 2025","https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/"]],
+ex:[["AI Index Report","Stanford HAI, yearly","https://hai.stanford.edu/ai-index"],["International AI Safety Report 2026, chapter on capabilities","internationalaisafetyreport.org","https://internationalaisafetyreport.org/"],["AMI Labs raises $1.03B to build world models","TechCrunch, March 2026","https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/"]],
+sp:[],cf:["wsa","waic","neurips","gtc"]},
+{id:"agents",g:"f",p:1,s:"Agentic AI",t:"Agentic AI: From Intelligent Assistants to Autonomous Agents",d:"AI agents, multi-agent collaboration, planning, tool use and AI-native software development, with human oversight and reliable execution.",
+q:["Where does an agent stop and the engineer's responsibility start?","How do we test a system whose path to the answer changes every run?","What does software engineering look like when agents write most of the code?"],
+lens:"When a machine acts on our behalf, someone still answers for the result. Who sets the limits of what an agent may do, and who checks them?",lref:"Chapter 4 describes freedom in the digital age as a public issue, not only a private one, which calls for shared rules and responsibility.",
+talks:[["What's next for AI agentic workflows","Andrew Ng, Sequoia AI Ascent 2024","https://www.youtube.com/watch?v=sal78ACtGTc"],["Software is changing (again)","Andrej Karpathy, YC AI Startup School 2025","https://www.youtube.com/watch?v=LCEmiRjPEtQ"]],
+ex:[["Building effective agents","Anthropic engineering blog","https://www.anthropic.com/engineering/building-effective-agents"],["LLM-powered autonomous agents","Lilian Weng, 2023","https://lilianweng.github.io/posts/2023-06-23-agent/"],["Model Context Protocol, the open standard for tool use","modelcontextprotocol.io","https://modelcontextprotocol.io/"],["Free agents course","Hugging Face","https://huggingface.co/learn/agents-course"]],
+sp:[],cf:["wsa","gtc","neurips","viva","gitex"]},
+{id:"physical",g:"s",p:1,s:"Physical AI and robotics",t:"Physical AI, Robotics and Autonomous Systems",d:"Connecting intelligence with the physical world through embodied AI, smart machines, autonomous mobility, digital twins and intelligent control.",
+q:["Can one model control many kinds of robot, the way one language model handles many tasks?","Where does simulation stop being enough and real-world data become essential?","What do digital twins change for Lebanese industry and infrastructure?"],
+lens:"Robots on a factory floor are where we decide whether machines serve workers or workers serve machines.",lref:"Chapter 4 warns against a model where workers must adapt to the speed of machines, and the text treats limits and vulnerability as real parts of being human.",
+talks:[["GTC 2026 keynote: physical AI and robotics","Jensen Huang, NVIDIA","https://www.nvidia.com/en-us/gtc/keynote/"],["π0: a vision-language-action flow model for general robot control","Physical Intelligence, 2024","https://arxiv.org/abs/2410.24164"]],
+ex:[["Open X-Embodiment, a shared robot learning dataset","Google DeepMind and 30+ labs","https://robotics-transformer-x.github.io/"],["NVIDIA Cosmos world foundation models","NVIDIA","https://www.nvidia.com/en-us/ai/cosmos/"],["Embodied AI at WAIC 2026","Shanghai government news","https://english.shanghai.gov.cn/en-ExpressNewsClips-Videos-WhatsNew/20260722/9e01b49240254863ba60af71deaa3d21.html"]],
+sp:[],cf:["wsa","gtc","waic","gitex"]},
+{id:"science",g:"s",p:1,s:"AI for science and engineering",t:"AI for Science and Engineering: Accelerating Discovery and Innovation",d:"Physics-informed learning, mathematical modelling, high-fidelity simulation, optimisation, materials research and automated experimentation.",
+q:["When can a learned surrogate replace a solver an engineer trusts?","How do we keep physical laws inside a neural network?","Which ESIB labs could share data and models across disciplines?"],
+lens:"Faster discovery is one of the clearest goods AI offers. The open question is who owns the models and data that make it possible.",lref:"Chapter 3 welcomes technology as human creativity but adds that more powerful does not necessarily mean better.",
+talks:[["Nobel Prize lecture: Accelerating scientific discovery with AI","Demis Hassabis, Stockholm 2024","https://www.isomorphiclabs.com/articles/nobel-prize-lecture-demis-hassabis-nobel-prize-in-chemistry-2024"],["Nobel lecture slides (PDF)","nobelprize.org","https://nobelprize.org/uploads/2024/12/hassabis-lecture.pdf"]],
+ex:[["Physics-informed neural networks","Raissi, Perdikaris, Karniadakis, 2019","https://doi.org/10.1016/j.jcp.2018.10.045"],["AlphaFold protein structure database","EMBL-EBI and Google DeepMind","https://alphafold.ebi.ac.uk/"],["Neural operator library","Caltech and NVIDIA","https://github.com/neuraloperator/neuraloperator"]],
+sp:[],cf:["waic","gtc","neurips","aig","impact"]},
+{id:"quantum",g:"s",p:1,s:"Quantum computing and AI",t:"Quantum Computing and AI: The Next Computational Frontier",d:"Quantum algorithms, quantum machine learning, hybrid classical–quantum computing and AI-assisted quantum technologies, with an honest look at current limits.",
+q:["Which problems will quantum computers help with in the next ten years, and which not at all?","Is quantum machine learning more than a research curiosity today?","How is AI helping to build better quantum hardware?"],
+lens:"Quantum and AI computing sit in very few countries and companies. Access for universities like USJ is a fair question for this session.",lref:"Chapter 2 extends the universal destination of goods to intangible and digital goods.",
+talks:[["Meet Willow, our state-of-the-art quantum chip","Google Quantum AI, 2024","https://blog.google/technology/research/google-willow-quantum-chip/"],["Quantum computing in the NISQ era and beyond","John Preskill, 2018","https://arxiv.org/abs/1801.00862"]],
+ex:[["Quantum machine learning demos and tutorials","PennyLane","https://pennylane.ai/qml"],["Qiskit, open-source quantum SDK","IBM Quantum","https://www.ibm.com/quantum/qiskit"],["Shtetl-Optimized, a sober blog on quantum claims","Scott Aaronson","https://scottaaronson.blog/"]],
+sp:[],cf:["gitex","waic","gtc","neurips","aig"]},
+{id:"infra",g:"s",p:0,s:"Infrastructure and sustainability",t:"The Infrastructure of Intelligence: AI Computing, Edge AI and Sustainability",d:"AI accelerators, cloud and edge computing, data infrastructure, open and specialised models, energy efficiency and scalable deployment.",
+q:["How much energy will AI really use, and who pays for it?","What can run on a phone or a sensor instead of a data centre?","Can a country with an unstable grid still build its own AI capacity?"],
+lens:"Every model runs on power, water and hardware. A data centre's footprint belongs in a session that is otherwise about speed.",lref:"The text asks for integral human development that includes the ecological dimension, not only the economic one.",
+talks:[["AI is dangerous, but not for the reasons you think","Sasha Luccioni, TEDWomen 2023","https://www.ted.com/talks/sasha_luccioni_ai_is_dangerous_but_not_for_the_reasons_you_think"],["GTC 2026 keynote: AI factories and new hardware","Jensen Huang, NVIDIA","https://www.nvidia.com/en-us/gtc/keynote/"]],
+ex:[["Energy and AI","International Energy Agency, 2025","https://www.iea.org/reports/energy-and-ai"],["Machine Learning Systems, open textbook","Vijay Janapa Reddi","https://mlsysbook.ai/"],["MLPerf benchmarks","MLCommons","https://mlcommons.org/"]],
+sp:[],cf:["gitex","gtc","impact","viva"]},
+{id:"industry",g:"i",p:0,s:"AI across industries",t:"AI Across Industries: From Innovation to Transformation",d:"Adoption and measurable value in energy, manufacturing, infrastructure, finance, telecommunications and business operations, from pilots to company-wide use.",
+q:["Why do so many AI pilots never reach production?","Where is the value showing up in numbers, not just in demos?","What should Lebanese companies try first, with small teams and budgets?"],
+lens:"Some deployments make people more capable, others only cut headcount. A panel can ask companies which kind they are building.",lref:"Chapter 4 calls work a basic part of human dignity and the ordinary way people take part in social life.",
+talks:[["Generative AI at Work (field study of 5,000 agents)","Brynjolfsson, Li, Raymond, NBER","https://www.nber.org/papers/w31161"],["The Simple Macroeconomics of AI","Daron Acemoglu, NBER","https://www.nber.org/papers/w32487"]],
+ex:[["The state of AI in 2026","McKinsey","https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"],["AI Index Report, economy chapter","Stanford HAI","https://hai.stanford.edu/ai-index"],["VivaTech 2026 programme","vivatechnology.com","https://vivatechnology.com/"]],
+sp:[],cf:["gitex","viva","wsa","impact"]},
+{id:"trust",g:"i",p:0,s:"Trust, security and sovereignty",t:"Trustworthy AI, Cybersecurity and Digital Sovereignty",d:"Reliability, safety, explainability, data protection, AI-enabled cyber defence, risks from autonomous agents, governance and digital sovereignty.",
+q:["How do you attack, and defend, a system that follows instructions it reads on a web page?","What does sovereignty mean for a small country that builds few of its own models?","Which rules from the EU AI Act should Lebanese engineers already follow?"],
+lens:"Security and trust are where questions about truth and control meet engineering practice: deepfakes, data harvesting, autonomous weapons.",lref:"Chapter 4 names truth a common good that depends on social trust, and chapter 5 warns about technological warfare.",
+talks:[["International AI Safety Report 2026","Chaired by Yoshua Bengio","https://internationalaisafetyreport.org/"],["OWASP Top 10 for LLM applications","OWASP GenAI Security Project","https://genai.owasp.org/llm-top-10/"]],
+ex:[["AI Risk Management Framework","NIST","https://www.nist.gov/itl/ai-risk-management-framework"],["MITRE ATLAS, attacks on AI systems","MITRE","https://atlas.mitre.org/"],["EU AI Act regulatory framework","European Commission","https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"]],
+sp:[],cf:["wsa","gitex","impact","aig","neurips"]},
+{id:"humanity",g:"i",p:0,s:"AI for humanity",t:"AI for Humanity and Sustainable Development",d:"Healthcare, biomedical engineering, public services, environmental resilience, inclusive development and multilingual solutions that fit local needs.",
+q:["What does an Arabic-first or French-first model need that English models lack?","How do we validate a medical AI tool before it reaches Lebanese hospitals?","Which public services could AI improve with the data we already have?"],
+lens:"Who is missing from the data, and who gets the benefit? A tool built for English speakers in rich hospitals may not help anyone here.",lref:"The text sums up solidarity in one line: no one is saved on their own.",
+talks:[["AI for Good Global Summit, recorded sessions","ITU, Geneva","https://aiforgood.itu.int/"],["Gender Shades","Joy Buolamwini, MIT Media Lab","http://gendershades.org/"]],
+ex:[["Ethics and governance of AI for health","World Health Organization","https://www.who.int/publications/i/item/9789240029200"],["Natural language processing department","MBZUAI, Abu Dhabi","https://mbzuai.ac.ae/research/department/natural-language-processing-department"],["AI Impact Summit 2026","Government of India","https://impact.indiaai.gov.in/"]],
+sp:[],cf:["impact","aig","waic"]},
+{id:"work",g:"h",p:0,s:"Education and the future of work",t:"Human–AI Collaboration and the Future of Education and Work",d:"How engineering education, professional skills and human judgement change, and how people and intelligent systems work well together.",
+q:["What should an engineering degree teach when AI writes code and solves exercises?","How do we assess students fairly when every one of them has an assistant?","Which skills will still set a good engineer apart in 2035?"],
+lens:"A school of engineers has to teach judgement, not only tools. That matters even more once an assistant can solve every exercise.",lref:"Chapter 4 points to critical education as the way to protect truth and freedom in the digital transition.",
+talks:[["How AI could save (not destroy) education","Sal Khan, TED 2023","https://www.ted.com/talks/sal_khan_how_ai_could_save_not_destroy_education"],["EFAI25 keynote programme","Joseph Aoun and others, Beirut 2025","https://efai25.usj.edu.lb/"]],
+ex:[["The Future of Jobs Report 2025","World Economic Forum","https://www.weforum.org/publications/the-future-of-jobs-report-2025/"],["Artificial intelligence in education","UNESCO","https://www.unesco.org/en/digital-education/artificial-intelligence"],["One Useful Thing, weekly essays","Ethan Mollick","https://www.oneusefulthing.org/"]],
+sp:[],cf:["impact","aig","wsa"]},
+{id:"esib",g:"h",p:0,s:"AI at ESIB",t:"AI at ESIB: Where Research, Talent and Innovation Converge",d:"Faculty research, doctoral theses, master's research, student projects, AI across ESIB programmes such as the Master in AI and the University Diploma in AI, and partnerships with industry and universities.",
+q:["Which ESIB research results are ready to show to an international audience?","Which final-year projects best show what ESIB students can build?","Where are the openings for joint work with companies and foreign universities?"],
+lens:"A session on ESIB's own work is the best place to show, with real projects, what kind of builders ESIB wants to train.",lref:"The conclusion invites everyone to choose what kind of builders they want to be in history: builders of communion.",
+talks:[["EFAI25, the first edition: programme and speakers","ESIB, June 2025","https://efai25.usj.edu.lb/"],["Master in Artificial Intelligence, programme catalogue","USJ, 2025","https://www.usj.edu.lb/catalogues/2025/FIA-ESIB/28-ESIB-MasterinArtificialIntelligence.pdf"]],
+ex:[["ESIB, history and presentation","usj.edu.lb","https://usj.edu.lb/en/esib/historique"],["USJ main site","usj.edu.lb","https://www.usj.edu.lb/"]],
+sp:[],cf:[],
+esib:["Research by ESIB faculty and researchers","Doctoral theses and recent publications","Master's research","Innovative student projects and final-year projects","AI across ESIB programmes, such as the Master in AI and the University Diploma in AI","Partnerships with companies and international universities"]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>n.split(" ").filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join("").replace(/^(.)(.)?$/,"$1$2");
+let cur=T[0].id;
+let SHOW=true; // default when config.json cannot be read; keep in step with config.json
+let SP=false; // showSpeakers default; keep in step with config.json
+
+function personCard(k){
+  const x=P[k];
+  if(!SHOW){const tp=T.find(o=>o.id===x.t[0]);return `<article class="person"><div class="who"><div class="av" style="background:${G[tp.g].h}">${T.indexOf(tp)+1}</div>${""}<div><h4>Possible speaker</h4><div class="role">${esc(x.r)}</div></div></div><p>${esc(x.ba||x.b)}</p><div class="role">Fits: ${x.t.map(id=>{const t=T.find(o=>o.id===id);return `<a href="#${id}">${esc(t.s)}</a>`}).join(" · ")}</div></article>`}
+  const tops=x.t.map(id=>{const t=T.find(o=>o.id===id);return `<a href="#${id}">${esc(t.s)}</a>`}).join(" · ");
+  return `<article class="person"><div class="who"><div class="av" style="background:${G[T.find(o=>o.id===x.t[0]).g].h}">${esc(ini(x.n))}</div><div><h4>${esc(x.n)}</h4><div class="role">${esc(x.r)}</div></div></div>${x.e25?'<span class="e25">Spoke at EFAI25</span>':''}<p>${esc(x.b)}</p><div class="ln">${x.l.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div><div class="role">Fits: ${tops}</div></article>`;
+}
+const list=a=>`<ul>${a.map(r=>`<li><a href="${esc(r[2])}" target="_blank" rel="noopener">${esc(r[0])}</a><small>${esc(r[1])}</small></li>`).join("")}</ul>`;
+
+function render(id,scroll){
+  const i=T.findIndex(t=>t.id===id); if(i<0) return;
+  const t=T[i]; cur=id;
+  const g=G[t.g];
+  const prev=T[(i+T.length-1)%T.length], next=T[(i+1)%T.length];
+  $("#topic").innerHTML=`
+  <div class="topic-head"><div>
+    <span class="pill" style="background:${g.h}">${esc(g.n)}</span>${t.p?'<span class="pill" style="background:var(--red)">Keynote priority</span>':''}
+    <h2 class="topic-title">${esc(t.t)}</h2>
+    <p class="blurb">${esc(t.d)}</p></div>
+    <div class="num" aria-hidden="true">${i+1}</div></div>
+  <div class="grid2">
+    <div class="box"><h3>${t.esib?'Talks and pages to look at':'Talks and presentations elsewhere'}</h3>${list(t.talks)}</div>
+    <div class="box"><h3>Questions a session could take on</h3><ul class="qs">${t.q.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>
+    <div class="box"><h3>Where to explore further</h3>${list(t.ex)}</div>
+    <div class="box lens"><h3>The human lens</h3><p>${esc(t.lens)}</p><div class="ref"><b>In Magnifica Humanitas</b><p>${esc(t.lref)}</p><a href="#lens">More on the encyclical</a></div></div>
+  </div>
+  ${t.esib?`<div class="box" style="margin-top:28px"><h3>What the session would showcase</h3><ul>${t.esib.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>${SP?`<p class="note">Speakers for this session would come from ESIB itself: faculty, doctoral and master's researchers, and final-year project teams.</p>`:""}</div>`:
+  `${SP?`<h3 style="margin-top:34px;font-size:24px">Possible speakers</h3><div class="people">${t.sp.map(personCard).join("")}</div>`:""}
+  <h3 style="margin-top:30px;font-size:20px">Seen on the programme of</h3><div class="conf">${t.cf.map(c=>`<a href="${esc(C[c][2])}" target="_blank" rel="noopener">${esc(C[c][0])} · ${esc(C[c][1])}</a>`).join("")}</div>`}
+  <div class="pager"><button class="btn alt" data-go="${prev.id}">Previous: ${esc(prev.s)}</button><button class="btn" data-go="${next.id}">Next: ${esc(next.s)}</button></div>`;
+  document.querySelectorAll("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.id===id));
+  document.querySelectorAll("#map .node").forEach(n=>n.classList.toggle("sel",n.dataset.id===id));
+  drawMap();
+  if(location.hash.slice(1)!==id) history.replaceState(null,"","#"+id);
+  if(scroll) $("#explore").scrollIntoView({block:"start"});
+}
+
+$("#chips").innerHTML=T.map((t,i)=>`<button class="chip" data-id="${t.id}" aria-pressed="false"><b>${i+1}</b>${esc(t.s)}</button>`).join("");
+$("#legend").innerHTML=Object.values(G).map(g=>`<span><i style="background:${g.h}"></i>${esc(g.n)}</span>`).join("");
+function spine(){$("#spine").innerHTML=T.map((t,i)=>t.p?`<button data-go="${t.id}"><b>${i+1}</b><span>${esc(t.s)}</span><small>${!SP?esc(t.d.split(",")[0]):SHOW?esc(t.sp.map(k=>P[k].n).slice(0,3).join(", ")):t.sp.length+" possible speakers"}</small></button>`:"").join("");}
+
+function wrapTxt(s,n){const w=s.split(" "),out=[];let l="";for(const x of w){if((l+" "+x).trim().length>n&&l){out.push(l);l=x}else l=(l+" "+x).trim()}out.push(l);return out}
+const svg=$("#map");
+function drawMap(){
+  const W=svg.clientWidth||600,nar=W<520,H=W*(nar?1.3:0.78),cx=W/2,cy=H/2,r=nar?14:Math.max(16,W*0.038),fs=nar?10.5:Math.max(11,Math.min(14,W/48)),R=nar?Math.max(60,W/2-r-8-fs*6.2):Math.min(W,H)*0.31;svg.style.aspectRatio=nar?"1/1.3":"";const Ry=nar?R*1.45:R;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const pts=T.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/T.length;return{t,i,x:cx+R*Math.cos(a),y:cy+Ry*Math.sin(a),a}});
+  let s="";
+  // links between topics sharing speakers
+  const seen=new Set();
+  if(SP)for(const k in P){const ts=P[k].t;for(let a=0;a<ts.length;a++)for(let b=a+1;b<ts.length;b++){const key=[ts[a],ts[b]].sort().join();if(seen.has(key))continue;seen.add(key);const A=pts.find(p=>p.t.id===ts[a]),B=pts.find(p=>p.t.id===ts[b]);s+=`<path d="M${A.x},${A.y} Q${cx},${cy} ${B.x},${B.y}" fill="none" stroke="#5f86c9" stroke-opacity=".45" stroke-width="1.4"/>`}}
+  pts.forEach(p=>{s+=`<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#3d64a8" stroke-opacity=".5"/>`});
+  s+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(r*1.9,fs*3.1)}" fill="#fff"/><text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="Libre Franklin" font-weight="800" font-size="${fs*1.5}" fill="#12397a">EFAI27</text><text x="${cx}" y="${cy+fs*1.1}" text-anchor="middle" font-size="${fs*0.9}" fill="#4a5870">June 2027</text>`;
+  pts.forEach(p=>{
+    const g=G[p.t.g],sel=p.t.id===cur,lx=cx+(R+r+10)*Math.cos(p.a),ly=cy+(Ry+r+10)*Math.sin(p.a);
+    const anchor=Math.abs(Math.cos(p.a))<0.25?"middle":(Math.cos(p.a)>0?"start":"end");
+    const lines=wrapTxt(p.t.s,nar?12:16);
+    const dy=Math.sin(p.a)>0.6?fs:(Math.sin(p.a)<-0.6?-(lines.length-1)*fs*1.1-4:-(lines.length-1)*fs*0.55+fs*0.35);
+    s+=`<g class="node" data-id="${p.t.id}" tabindex="0" role="button" aria-label="Topic ${p.i+1}: ${esc(p.t.s)}">
+      ${p.t.p?`<circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="#e0402f" stroke-width="3"/>`:`<circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="transparent" stroke-width="3"/>`}
+      <circle cx="${p.x}" cy="${p.y}" r="${sel?r*1.15:r}" fill="${sel?'#fff':g.h}" stroke="#fff" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y+fs*0.38}" text-anchor="middle" font-family="Libre Franklin" font-weight="800" font-size="${fs*1.1}" fill="${sel?'#12397a':'#fff'}">${p.i+1}</text>
+      <text x="${lx}" y="${ly+dy}" text-anchor="${anchor}" font-size="${fs}" font-weight="${sel?700:600}" fill="${sel?'#ffffff':'#d3e0f7'}">${lines.map((l,j)=>`<tspan x="${lx}" dy="${j?fs*1.1:0}">${esc(l)}</tspan>`).join("")}</text></g>`;
+  });
+  svg.innerHTML=s;
+}
+const ro=new ResizeObserver(()=>drawMap());ro.observe(svg);
+
+document.addEventListener("click",e=>{
+  const n=e.target.closest("[data-go],#chips .chip,#map .node"); if(!n) return;
+  render(n.dataset.go||n.dataset.id,true);
+});
+svg.addEventListener("keydown",e=>{const n=e.target.closest(".node");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();render(n.dataset.id,true)}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(T.some(t=>t.id===h)&&h!==cur)render(h,true)});
+
+// conference matrix
+$("#matrix").innerHTML=`<thead><tr><th>Event</th>${T.map((t,i)=>`<th title="${esc(t.s)}"><a href="#${t.id}">${i+1}</a></th>`).join("")}</tr></thead><tbody>${Object.entries(C).map(([k,c])=>`<tr><td><a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[0])}</a> <small style="color:var(--soft)">${esc(c[1])}</small></td>${T.map(t=>t.cf.includes(k)?'<td class="on" aria-label="yes">●</td>':'<td></td>').join("")}</tr>`).join("")}</tbody>`;
+
+// directory
+$("#tf").innerHTML=`<option value="">All topics</option><option value="e25">Spoke at EFAI25</option>`+T.filter(t=>t.sp.length).map(t=>`<option value="${t.id}">${esc(t.s)}</option>`).join("");
+function dir(){
+  const q=$("#q").value.trim().toLowerCase(),f=$("#tf").value;
+  const ks=Object.keys(P).filter(k=>{const x=P[k];return(!f||(f==="e25"?x.e25:x.t.includes(f)))&&(!q||((SHOW?x.n+" "+x.r+" "+x.b:x.r+" "+(x.ba||x.b))).toLowerCase().includes(q))});
+  $("#dir").innerHTML=ks.map(personCard).join("");
+  $("#count").textContent=`${ks.length} of ${Object.keys(P).length} people`;
+}
+$("#q").addEventListener("input",dir);$("#tf").addEventListener("change",dir);dir();
+
+addEventListener("claude:export",e=>SP&&e.detail?.setRows?.("#dir",Object.values(P).map(x=>({Name:SHOW?x.n:"Possible speaker",Role:x.r,Bio:SHOW?x.b:(x.ba||x.b),Links:SHOW?x.l.map(l=>l[1]).join(" "):"",Topics:x.t.join(", ")}))));
+
+function boot(){
+  document.documentElement.classList.toggle("anon",!SHOW);
+  document.documentElement.classList.toggle("nosp",!SP);
+  $("#q").placeholder=SHOW?"Search by name, field or institution":"Search by field or institution";
+  spine();dir();
+  const h0=location.hash.slice(1);
+  render(T.some(t=>t.id===h0)?h0:cur,false);
+}
+boot();
+fetch("config.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(async c=>{if(!c)return;let ch=0;if(typeof c.showNames==="boolean"&&c.showNames!==SHOW){SHOW=c.showNames;ch=1}if(typeof c.showSpeakers==="boolean"&&c.showSpeakers!==SP){SP=c.showSpeakers;ch=1}
+  if(SP&&!Object.keys(P).length){try{const d=await (await fetch("speakers.json",{cache:"no-store"})).json();for(const x of d.speakers)P[x.id]={n:x.name,r:x.role,b:x.bio,ba:x.bio_without_name,l:x.links.map(k=>[k.label,k.url]),t:x.topics,e25:x.spoke_at_efai25?1:0};for(const t of d.topics){const o=T.find(z=>z.id===t.id);if(o)o.sp=t.speaker_order}}catch(e){SP=false}}
+  if(ch)boot()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
